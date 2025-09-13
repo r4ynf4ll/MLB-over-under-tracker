@@ -15,47 +15,159 @@
     </style>
 </head>
 <body>
-    <h1>MLB Over/Under Tracker</h1>
-    <button class="btn" id="update-btn">Update & Calculate Scores</button>
+        <h1 style="display:flex;align-items:center;justify-content:space-between;">
+            MLB Over/Under Tracker
+            <span style="font-size:1.5em;margin-left:0.5em;">⚾</span>
+        </h1>
+    
     <button class="btn" id="refresh-btn">Refresh MLB Data (Live)</button>
+    <span id="last-updated" style="margin-left:1em;font-size:0.95em;color:#555;"></span>
     <div id="results"></div>
     <script>
         // Embed the data directly here instead of loading from data.json
-        let sheetData = [
-  ["Please type your name below.","Arizona Diamondbacks","Atlanta Braves","Baltimore Orioles","Boston Red Sox","Chicago Cubs","Chicago White Sox","Cincinnati Reds","Cleveland Guardians","Colorado Rockies","Detroit Tigers","Houston Astros","Kansas City Royals","Los Angeles Angels","Los Angeles Dodgers","Miami Marlins","Milwaukee Brewers","Minnesota Twins","New York Mets","New York Yankees","Athletics","Philadelphia Phillies","Pittsburgh Pirates","San Diego Padres","San Francisco Giants","Seattle Mariners","St. Louis Cardinals","Tampa Bay Rays","Texas Rangers","Toronto Blue Jays","Washington Nationals","TIEBRAKER: If there happens to be a tie, please state your favorite MLB team and how many wins you predict they will have at the end of the season."],
-  ["Emily","Over 86.5","Over 93.5","Over 86.5","Under 86.5","Under 87.5","Over 54.5","Over 79.5","Under 82.5","Over 59.5","Under 83.5","Over 86.5","Over 82.5","Under 72.5","Over 104.5","Under 63.5","Over 82.5","Over 83.5","Over 90.5","Over 88.5","Under 71.5","Under 90.5","Over 75.5","Over 85.5","Under 79.5","Over 85.5","Over 75.5","Under 81.5","Over 85.5","Over 78.5","Under 70.5","Pittsburgh Pirates 90 wins "],
-  ["Olivia","Under 86.5","Over 93.5","Over 86.5","Over 86.5","Under 87.5","Over 54.5","Over 79.5","Over 82.5","Under 59.5","Under 83.5","Over 86.5","Under 82.5","Over 72.5","Under 104.5","Over 63.5","Over 82.5","Under 83.5","Over 90.5","Over 88.5","Under 71.5","Over 90.5","Over 75.5","Under 85.5","Over 79.5","Under 85.5","Under 75.5","Under 81.5","Over 85.5","Under 78.5","Over 70.5","Cincinatti Reds. 77 wins. "],
-  ["Greg D","Over 86.5","Over 93.5","Over 86.5","Over 86.5","Under 87.5","Over 54.5","Under 79.5","Under 82.5","Under 59.5","Over 83.5","Under 86.5","Under 82.5","Over 72.5","Over 104.5","Over 63.5","Under 82.5","Under 83.5","Over 90.5","Over 88.5","Over 71.5","Under 90.5","Over 75.5","Over 85.5","Under 79.5","Over 85.5","Under 75.5","Under 81.5","Over 85.5","Over 78.5","Over 70.5","Let's Go Bucs (84)"],
-  ["Tim - 1","Under 86.5","Over 93.5","Under 86.5","Over 86.5","Over 87.5","Over 54.5","Over 79.5","Over 82.5","Over 59.5","Over 83.5","Over 86.5","Over 82.5","Over 72.5","Under 104.5","Over 63.5","Over 82.5","Under 83.5","Under 90.5","Over 88.5","Over 71.5","Over 90.5","Over 75.5","Under 85.5","Under 79.5","Over 85.5","Over 75.5","Under 81.5","Over 85.5","Under 78.5","Over 70.5","Pirates 86"],
-  ["Kim","Under 86.5","Under 93.5","Under 86.5","Over 86.5","Over 87.5","Over 54.5","Under 79.5","Over 82.5","Over 59.5","Under 83.5","Under 86.5","Over 82.5","Over 72.5","Under 104.5","Over 63.5","Under 82.5","Under 83.5","Under 90.5","Over 88.5","Over 71.5","Under 90.5","Over 75.5","Under 85.5","Over 79.5","Under 85.5","Over 75.5","Over 81.5","Over 85.5","Over 78.5","Over 70.5","Pirates 99"],
-  ["Donald","Over 86.5","Over 93.5","Over 86.5","Over 86.5","Under 87.5","Under 54.5","Over 79.5","Over 82.5","Under 59.5","Over 83.5","Under 86.5","Over 82.5","Under 72.5","Over 104.5","Over 63.5","Over 82.5","Under 83.5","Over 90.5","Over 88.5","Under 71.5","Over 90.5","Over 75.5","Over 85.5","Under 79.5","Under 85.5","Under 75.5","Over 81.5","Over 85.5","Under 78.5","Under 70.5","Boston Red Sox 93 wins"],
-  ["Greg B","Over 86.5","Under 93.5","Under 86.5","Over 86.5","Under 87.5","Over 54.5","Over 79.5","Under 82.5","Over 59.5","Over 83.5","Under 86.5","Over 82.5","Under 72.5","Under 104.5","Under 63.5","Over 82.5","Over 83.5","Under 90.5","Under 88.5","Over 71.5","Over 90.5","Over 75.5","Under 85.5","Over 79.5","Over 85.5","Under 75.5","Under 81.5","Over 85.5","Under 78.5","Over 70.5","Pittsburgh Pirates - 88"],
-  ["Tim - 2","Under 86.5","Over 93.5","Over 86.5","Under 86.5","Under 87.5","Under 54.5","Under 79.5","Over 82.5","Under 59.5","Over 83.5","Over 86.5","Over 82.5","Under 72.5","Under 104.5","Under 63.5","Over 82.5","Under 83.5","Over 90.5","Over 88.5","Under 71.5","Over 90.5","Over 75.5","Over 85.5","Under 79.5","Under 85.5","Under 75.5","Under 81.5","Under 85.5","Over 78.5","Under 70.5","Pirates 86"],
-  ["Matt","Over 86.5","Under 93.5","Over 86.5","Under 86.5","Under 87.5","Over 54.5","Over 79.5","Over 82.5","Over 59.5","Over 83.5","Under 86.5","Over 82.5","Under 72.5","Under 104.5","Under 63.5","Over 82.5","Under 83.5","Over 90.5","Under 88.5","Under 71.5","Over 90.5","Over 75.5","Under 85.5","Over 79.5","Over 85.5","Under 75.5","Under 81.5","Over 85.5","Under 78.5","Over 70.5","pittsburgh pirates 84"],
-  ["Bob ","Over 86.5","Under 93.5","Under 86.5","Over 86.5","Over 87.5","Under 54.5","Over 79.5","Over 82.5","Under 59.5","Under 83.5","Over 86.5","Over 82.5","Under 72.5","Under 104.5","Over 63.5","Over 82.5","Over 83.5","Over 90.5","Over 88.5","Over 71.5","Over 90.5","Over 75.5","Under 85.5","Under 79.5","Under 85.5","Over 75.5","Over 81.5","Over 85.5","Under 78.5","Over 70.5","Cincinnati  85 wins"],
-  ["Zachary","Over 86.5","Under 93.5","Under 86.5","Over 86.5","Under 87.5","Under 54.5","Over 79.5","Over 82.5","Under 59.5","Under 83.5","Over 86.5","Over 82.5","Under 72.5","Over 104.5","Under 63.5","Over 82.5","Under 83.5","Over 90.5","Over 88.5","Under 71.5","Over 90.5","Over 75.5","Over 85.5","Under 79.5","Under 85.5","Over 75.5","Over 81.5","Over 85.5","Under 78.5","Over 70.5","Pirates - 80"],
-  ["Courtney","Under 86.5","Under 93.5","Under 86.5","Over 86.5","Under 87.5","Over 54.5","Under 79.5","Under 82.5","Under 59.5","Over 83.5","Under 86.5","Under 82.5","Over 72.5","Under 104.5","Over 63.5","Over 82.5","Under 83.5","Under 90.5","Over 88.5","Under 71.5","Under 90.5","Over 75.5","Under 85.5","Under 79.5","Over 85.5","Under 75.5","Over 81.5","Under 85.5","Over 78.5","Over 70.5","Pirates - 82"],
-  ["Win % needed for over",0.537,0.580,0.537,0.537,0.543,0.340,0.494,0.512,0.370,0.519,0.537,0.512,0.451,0.648,0.395,0.512,0.519,0.562,0.549,0.444,0.562,0.469,0.531,0.494,0.531,0.469,0.506,0.531,0.488,0.438],
-  ["Win % as of Sep 13",0.493,0.443,0.459,0.545,0.562,0.361,0.52,0.521,0.27,0.581,0.557,0.5,0.484,0.566,0.475,0.636,0.467,0.525,0.533,0.444,0.574,0.423,0.566,0.484,0.553,0.496,0.488,0.496,0.585,0.402],
-  ["Over or Under",-0.044,-0.137,-0.078,0.008,0.019,0.021,0.026,0.009,-0.100,0.062,0.020,-0.012,0.033,-0.082,0.080,0.124,-0.052,-0.037,-0.016,0.000,0.012,-0.046,0.035,-0.010,0.022,0.027,-0.018,-0.035,0.097,-0.036]
+                let sheetData = [
+    ["Please type your name below.","Arizona Diamondbacks","Atlanta Braves","Baltimore Orioles","Boston Red Sox","Chicago Cubs","Chicago White Sox","Cincinnati Reds","Cleveland Guardians","Colorado Rockies","Detroit Tigers","Houston Astros","Kansas City Royals","Los Angeles Angels","Los Angeles Dodgers","Miami Marlins","Milwaukee Brewers","Minnesota Twins","New York Mets","New York Yankees","Athletics","Philadelphia Phillies","Pittsburgh Pirates","San Diego Padres","San Francisco Giants","Seattle Mariners","St. Louis Cardinals","Tampa Bay Rays","Texas Rangers","Toronto Blue Jays","Washington Nationals"],
+    ["Emily","Over 86.5","Over 93.5","Over 86.5","Under 86.5","Under 87.5","Over 54.5","Over 79.5","Under 82.5","Over 59.5","Under 83.5","Over 86.5","Over 82.5","Under 72.5","Over 104.5","Under 63.5","Over 82.5","Over 83.5","Over 90.5","Over 88.5","Under 71.5","Under 90.5","Over 75.5","Over 85.5","Under 79.5","Over 85.5","Over 75.5","Under 81.5","Over 85.5","Over 78.5","Under 70.5"],
+    ["Olivia","Under 86.5","Over 93.5","Over 86.5","Over 86.5","Under 87.5","Over 54.5","Over 79.5","Over 82.5","Under 59.5","Under 83.5","Over 86.5","Under 82.5","Over 72.5","Under 104.5","Over 63.5","Over 82.5","Under 83.5","Over 90.5","Over 88.5","Under 71.5","Over 90.5","Over 75.5","Under 85.5","Over 79.5","Under 85.5","Under 75.5","Under 81.5","Over 85.5","Under 78.5","Over 70.5"],
+    ["Greg D","Over 86.5","Over 93.5","Over 86.5","Over 86.5","Under 87.5","Over 54.5","Under 79.5","Under 82.5","Under 59.5","Over 83.5","Under 86.5","Under 82.5","Over 72.5","Over 104.5","Over 63.5","Under 82.5","Under 83.5","Over 90.5","Over 88.5","Over 71.5","Under 90.5","Over 75.5","Over 85.5","Under 79.5","Over 85.5","Under 75.5","Under 81.5","Over 85.5","Over 78.5","Over 70.5"],
+    ["Tim - 1","Under 86.5","Over 93.5","Under 86.5","Over 86.5","Over 87.5","Over 54.5","Over 79.5","Over 82.5","Over 59.5","Over 83.5","Over 86.5","Over 82.5","Over 72.5","Under 104.5","Over 63.5","Over 82.5","Under 83.5","Under 90.5","Over 88.5","Over 71.5","Over 90.5","Over 75.5","Under 85.5","Under 79.5","Over 85.5","Over 75.5","Under 81.5","Over 85.5","Under 78.5","Over 70.5"],
+    ["Kim","Under 86.5","Under 93.5","Under 86.5","Over 86.5","Over 87.5","Over 54.5","Under 79.5","Over 82.5","Over 59.5","Under 83.5","Under 86.5","Over 82.5","Over 72.5","Under 104.5","Over 63.5","Under 82.5","Under 83.5","Under 90.5","Over 88.5","Over 71.5","Under 90.5","Over 75.5","Under 85.5","Over 79.5","Under 85.5","Over 75.5","Over 81.5","Over 85.5","Over 78.5","Over 70.5"],
+    ["Donald","Over 86.5","Over 93.5","Over 86.5","Over 86.5","Under 87.5","Under 54.5","Over 79.5","Over 82.5","Under 59.5","Over 83.5","Under 86.5","Over 82.5","Under 72.5","Over 104.5","Over 63.5","Over 82.5","Under 83.5","Over 90.5","Over 88.5","Under 71.5","Over 90.5","Over 75.5","Over 85.5","Under 79.5","Under 85.5","Under 75.5","Over 81.5","Over 85.5","Under 78.5","Under 70.5"],
+    ["Greg B","Over 86.5","Under 93.5","Under 86.5","Over 86.5","Under 87.5","Over 54.5","Over 79.5","Under 82.5","Over 59.5","Over 83.5","Under 86.5","Over 82.5","Under 72.5","Under 104.5","Under 63.5","Over 82.5","Over 83.5","Under 90.5","Under 88.5","Over 71.5","Over 90.5","Over 75.5","Under 85.5","Over 79.5","Over 85.5","Under 75.5","Under 81.5","Over 85.5","Under 78.5","Over 70.5"],
+    ["Tim - 2","Under 86.5","Over 93.5","Over 86.5","Under 86.5","Under 87.5","Under 54.5","Under 79.5","Over 82.5","Under 59.5","Over 83.5","Over 86.5","Over 82.5","Under 72.5","Under 104.5","Under 63.5","Over 82.5","Under 83.5","Over 90.5","Over 88.5","Under 71.5","Over 90.5","Over 75.5","Over 85.5","Under 79.5","Under 85.5","Under 75.5","Under 81.5","Under 85.5","Over 78.5","Under 70.5"],
+    ["Matt","Over 86.5","Under 93.5","Over 86.5","Under 86.5","Under 87.5","Over 54.5","Over 79.5","Over 82.5","Over 59.5","Over 83.5","Under 86.5","Over 82.5","Under 72.5","Under 104.5","Under 63.5","Over 82.5","Under 83.5","Over 90.5","Under 88.5","Under 71.5","Over 90.5","Over 75.5","Under 85.5","Over 79.5","Over 85.5","Under 75.5","Under 81.5","Over 85.5","Under 78.5","Over 70.5"],
+    ["Bob ","Over 86.5","Under 93.5","Under 86.5","Over 86.5","Over 87.5","Under 54.5","Over 79.5","Over 82.5","Under 59.5","Under 83.5","Over 86.5","Over 82.5","Under 72.5","Under 104.5","Over 63.5","Over 82.5","Over 83.5","Over 90.5","Over 88.5","Over 71.5","Over 90.5","Over 75.5","Under 85.5","Under 79.5","Under 85.5","Over 75.5","Over 81.5","Over 85.5","Under 78.5","Over 70.5"],
+    ["Zachary","Over 86.5","Under 93.5","Under 86.5","Over 86.5","Under 87.5","Under 54.5","Over 79.5","Over 82.5","Under 59.5","Under 83.5","Over 86.5","Over 82.5","Under 72.5","Over 104.5","Under 63.5","Over 82.5","Under 83.5","Over 90.5","Over 88.5","Under 71.5","Over 90.5","Over 75.5","Over 85.5","Under 79.5","Under 85.5","Over 75.5","Over 81.5","Over 85.5","Under 78.5","Over 70.5"],
+    ["Courtney","Under 86.5","Under 93.5","Under 86.5","Over 86.5","Under 87.5","Over 54.5","Under 79.5","Under 82.5","Under 59.5","Over 83.5","Under 86.5","Under 82.5","Over 72.5","Under 104.5","Over 63.5","Over 82.5","Under 83.5","Under 90.5","Over 88.5","Under 71.5","Under 90.5","Over 75.5","Under 85.5","Under 79.5","Over 85.5","Under 75.5","Over 81.5","Under 85.5","Over 78.5","Over 70.5"],
+    ["Win % needed for over",0.537,0.580,0.537,0.537,0.543,0.340,0.494,0.512,0.370,0.519,0.537,0.512,0.451,0.648,0.395,0.512,0.519,0.562,0.549,0.444,0.562,0.469,0.531,0.494,0.531,0.469,0.506,0.531,0.488,0.438],
+    ["Win % as of Sep 13",0.493,0.443,0.459,0.545,0.562,0.361,0.52,0.521,0.27,0.581,0.557,0.5,0.484,0.566,0.475,0.636,0.467,0.525,0.533,0.444,0.574,0.423,0.566,0.484,0.553,0.496,0.488,0.496,0.585,0.402],
+    ["Over or Under",-0.044,-0.137,-0.078,0.008,0.019,0.021,0.026,0.009,-0.100,0.062,0.020,-0.012,0.033,-0.082,0.080,0.124,-0.052,-0.037,-0.016,0.000,0.012,-0.046,0.035,-0.010,0.022,0.027,-0.018,-0.035,0.097,-0.036]
 ];
         let cachedMLB = null;
-        // On load, set cachedMLB and show leaderboard
-        cachedMLB = getCachedMLB();
-        showCachedLeaderboard();
+        // On load, set cachedMLB and show leaderboard (after all functions are defined)
+           async function showLiveLeaderboard() {
+               const lastUpdated = document.getElementById('last-updated');
+               if (!sheetData) return;
+               document.getElementById('results').innerHTML = '<p>Fetching live MLB data...</p>';
+               lastUpdated.textContent = 'Last updated: Fetching live...';
+               const mlbData = await fetchMLBStandings();
+               if (!mlbData) {
+                   document.getElementById('results').innerHTML = '<p>Failed to fetch MLB standings. Please try again later.</p>';
+                   lastUpdated.textContent = 'Last updated: Failed to fetch live data.';
+                   return;
+               }
+               // Parse JSON data (same as before, but use mlbData)
+               const headers = sheetData[0];
+               let lastTeamCol = headers.findIndex(h => h && h.toString().toLowerCase().includes('tiebreaker'));
+               if (lastTeamCol === -1) lastTeamCol = headers.length;
+               const winPctRowIdx = sheetData.findIndex(r => r[0] && r[0].toString().toLowerCase().includes('win % as of'));
+               // Only use rows that are actual participants (skip header and summary rows)
+               const participantRows = sheetData.slice(1, winPctRowIdx).filter(row => {
+                   const name = row[0]?.toLowerCase() || '';
+                   return name && !name.includes('please type') && !name.includes('win %') && !name.includes('over or under');
+               });
+               const teams = [];
+               for (let col = 1; col < lastTeamCol; col++) {
+                   const teamName = headers[col];
+                   if (teamName && teamName.toLowerCase().replace(/[^a-z]/g, '').includes('tiebreaker')) continue;
+                   let lineStr = participantRows[0][col];
+                   let line = parseFloat(lineStr.match(/([0-9]+\.?[0-9]*)/)[1]);
+                   let overIsAbove = lineStr.toLowerCase().includes('over');
+                   teams.push({
+                       col, teamName, line, overIsAbove
+                   });
+               }
+               function normalizeName(name) {
+                   return name.toLowerCase().replace(/[^a-z]/g, '');
+               }
+               const espnMap = {};
+               for (const [espnName, pct] of Object.entries(mlbData)) {
+                   espnMap[normalizeName(espnName)] = pct;
+               }
+               teams.forEach(t => {
+                   let n = normalizeName(t.teamName);
+                   if (espnMap[n] !== undefined) {
+                       t.liveWinPct = espnMap[n];
+                   } else {
+                       let found = Object.keys(espnMap).find(k => n.includes(k) || k.includes(n));
+                       t.liveWinPct = found ? espnMap[found] : undefined;
+                   }
+               });
+               const scores = [];
+               participantRows.forEach(row => {
+                   const name = row[0];
+                   if (!name) return;
+                   let score = 0;
+                   for (let i = 0; i < teams.length; i++) {
+                       const guess = row[teams[i].col];
+                       if (!guess) continue;
+                       const over = guess.toLowerCase().includes('over');
+                       const line = teams[i].line;
+                       const winPct = teams[i].liveWinPct;
+                       if (winPct === undefined) continue;
+                       const actualOver = winPct > (line / 162);
+                       if ((over && actualOver) || (!over && !actualOver)) {
+                           score++;
+                       }
+                   }
+                   scores.push({name, score});
+               });
+               scores.sort((a, b) => b.score - a.score);
+               let html = '<h2>Leaderboard (Live MLB Data)</h2><table><tr><th>Participant</th><th>Score</th></tr>';
+               scores.forEach(s => {
+                   html += `<tr><td>${s.name}</td><td>${s.score}</td></tr>`;
+               });
+               html += '</table>';
+
+               // Over/Under table for live data
+               html += '<h3>Team Over/Under Lines & Win %</h3>';
+               html += '<table><tr><th>Team</th><th>O/U Line</th><th>Current Win %</th><th>Currently</th></tr>';
+               teams.forEach(t => {
+                   const winPct = t.liveWinPct !== undefined ? t.liveWinPct : 0;
+                   const actualOver = winPct > (t.line / 162);
+                   const status = actualOver ? 'Over' : 'Under';
+                   const color = actualOver ? '#e74c3c' : '#27ae60';
+                   html += `<tr><td>${t.teamName}</td><td>${t.line}</td><td>${(winPct * 100).toFixed(1)}%</td><td style="background:${color};color:#fff;font-weight:bold;">${status}</td></tr>`;
+               });
+               html += '</table>';
+               document.getElementById('results').innerHTML = html;
+               // Set last updated to now (local time)
+               const now = new Date();
+               lastUpdated.textContent = `Last updated: ${now.toLocaleString()}`;
+           }
+
+           document.addEventListener('DOMContentLoaded', () => {
+               console.log('Calling showLiveLeaderboard on page load');
+               showLiveLeaderboard();
+           });
 
         function showCachedLeaderboard() {
+            // Show last updated time for cached data (from the embedded data date)
+            const lastUpdated = document.getElementById('last-updated');
+            // Try to extract date from the win % row label
+            let dateStr = 'Unknown';
+            if (typeof winPctRowIdx !== 'undefined' && winPctRowIdx !== -1) {
+                const label = sheetData[winPctRowIdx][0];
+                const match = label.match(/as of (.+)/i);
+                if (match) dateStr = match[1];
+            }
+            lastUpdated.textContent = `Last updated: ${dateStr}`;
             if (!sheetData) return;
             document.getElementById('results').innerHTML = '<p>Calculating using cached MLB data...</p>';
             const headers = sheetData[0];
             let lastTeamCol = headers.findIndex(h => h && h.toString().toLowerCase().includes('tiebreaker'));
             if (lastTeamCol === -1) lastTeamCol = headers.length;
             const winPctRowIdx = sheetData.findIndex(r => r[0] && r[0].toString().toLowerCase().includes('win % as of'));
+            // Only use rows that are actual participants (skip header and summary rows)
+            const participantRows = sheetData.slice(1, winPctRowIdx).filter(row => {
+                const name = row[0]?.toLowerCase() || '';
+                return name && !name.includes('please type') && !name.includes('win %') && !name.includes('over or under');
+            });
             const winPctRow = sheetData[winPctRowIdx];
-            const participantRows = sheetData.slice(1, winPctRowIdx);
             const teams = [];
             for (let col = 1; col < lastTeamCol; col++) {
                 const teamName = headers[col];
+                if (teamName && teamName.toLowerCase().replace(/[^a-z]/g, '').includes('tiebreaker')) continue;
                 let lineStr = participantRows[0][col];
                 let line = parseFloat(lineStr.match(/([0-9]+\.?[0-9]*)/)[1]);
                 let overIsAbove = lineStr.toLowerCase().includes('over');
@@ -67,7 +179,7 @@
             const scores = [];
             participantRows.forEach(row => {
                 const name = row[0];
-                if (!name || name.toLowerCase().includes('please type')) return;
+                if (!name) return;
                 let score = 0;
                 for (let i = 0; i < teams.length; i++) {
                     const guess = row[teams[i].col];
@@ -88,6 +200,18 @@
                 html += `<tr><td>${s.name}</td><td>${s.score}</td></tr>`;
             });
             html += '</table>';
+
+            // Over/Under table
+            html += '<h3>Team Over/Under Lines & Win %</h3>';
+            html += '<table><tr><th>Team</th><th>O/U Line</th><th>Current Win %</th><th>Currently</th></tr>';
+            teams.forEach(t => {
+                const actualOver = t.winPct > (t.line / 162);
+                const status = actualOver ? 'Over' : 'Under';
+                const color = actualOver ? '#e74c3c' : '#27ae60';
+                html += `<tr><td>${t.teamName}</td><td>${t.line}</td><td>${(t.winPct * 100).toFixed(1)}%</td><td style="background:${color};color:#fff;font-weight:bold;">${status}</td></tr>`;
+            });
+            html += '</table>';
+
             document.getElementById('results').innerHTML = html;
         }
         // Load cached MLB win % from data.json (Win % as of row)
@@ -100,14 +224,13 @@
             const winPctRow = sheetData[winPctRowIdx];
             const mlb = {};
             for (let col = 1; col < lastTeamCol; col++) {
-                mlb[headers[col]] = parseFloat(winPctRow[col]);
+                const teamName = headers[col];
+                if (teamName && teamName.toLowerCase().replace(/[^a-z]/g, '').includes('tiebreaker')) continue;
+                mlb[teamName] = parseFloat(winPctRow[col]);
             }
             return mlb;
         }
-        // On load, set cachedMLB
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(() => { cachedMLB = getCachedMLB(); }, 500);
-        });
+        // (moved to above for correct order)
 
         // Fetch MLB standings from ESPN and return a map of team name to win percentage
         async function fetchMLBStandings() {
@@ -131,79 +254,10 @@
             }
         }
 
-        document.getElementById('update-btn').addEventListener('click', async function() {
-            showCachedLeaderboard();
-        });
+        // Removed update & calculate scores button and event
 
         // Live update button
-        document.getElementById('refresh-btn').addEventListener('click', async function() {
-            if (!sheetData) return;
-            document.getElementById('results').innerHTML = '<p>Fetching live MLB data...</p>';
-            const mlbData = await fetchMLBStandings();
-            if (!mlbData) {
-                document.getElementById('results').innerHTML = '<p>Failed to fetch MLB standings. Please try again later.</p>';
-                return;
-            }
-            // Parse JSON data (same as before, but use mlbData)
-            const headers = sheetData[0];
-            let lastTeamCol = headers.findIndex(h => h && h.toString().toLowerCase().includes('tiebreaker'));
-            if (lastTeamCol === -1) lastTeamCol = headers.length;
-            const winPctRowIdx = sheetData.findIndex(r => r[0] && r[0].toString().toLowerCase().includes('win % as of'));
-            const winPctRow = sheetData[winPctRowIdx];
-            const participantRows = sheetData.slice(1, winPctRowIdx);
-            const teams = [];
-            for (let col = 1; col < lastTeamCol; col++) {
-                const teamName = headers[col];
-                let lineStr = participantRows[0][col];
-                let line = parseFloat(lineStr.match(/([0-9]+\.?[0-9]*)/)[1]);
-                let overIsAbove = lineStr.toLowerCase().includes('over');
-                teams.push({
-                    col, teamName, line, overIsAbove
-                });
-            }
-            function normalizeName(name) {
-                return name.toLowerCase().replace(/[^a-z]/g, '');
-            }
-            const espnMap = {};
-            for (const [espnName, pct] of Object.entries(mlbData)) {
-                espnMap[normalizeName(espnName)] = pct;
-            }
-            teams.forEach(t => {
-                let n = normalizeName(t.teamName);
-                if (espnMap[n] !== undefined) {
-                    t.liveWinPct = espnMap[n];
-                } else {
-                    let found = Object.keys(espnMap).find(k => n.includes(k) || k.includes(n));
-                    t.liveWinPct = found ? espnMap[found] : undefined;
-                }
-            });
-            const scores = [];
-            participantRows.forEach(row => {
-                const name = row[0];
-                if (!name || name.toLowerCase().includes('please type')) return;
-                let score = 0;
-                for (let i = 0; i < teams.length; i++) {
-                    const guess = row[teams[i].col];
-                    if (!guess) continue;
-                    const over = guess.toLowerCase().includes('over');
-                    const line = teams[i].line;
-                    const winPct = teams[i].liveWinPct;
-                    if (winPct === undefined) continue;
-                    const actualOver = winPct > (line / 162);
-                    if ((over && actualOver) || (!over && !actualOver)) {
-                        score++;
-                    }
-                }
-                scores.push({name, score});
-            });
-            scores.sort((a, b) => b.score - a.score);
-            let html = '<h2>Leaderboard (Live MLB Data)</h2><table><tr><th>Participant</th><th>Score</th></tr>';
-            scores.forEach(s => {
-                html += `<tr><td>${s.name}</td><td>${s.score}</td></tr>`;
-            });
-            html += '</table>';
-            document.getElementById('results').innerHTML = html;
-        });
+       document.getElementById('refresh-btn').addEventListener('click', showLiveLeaderboard);
     </script>
 </body>
 </html>
